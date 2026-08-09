@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can I Play? 🥺</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #d63384;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .buttons-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 150px;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+        }
+
+        #successMessage {
+            display: none;
+            font-size: 3.5rem;
+            color: #28a745;
+            animation: pop 0.5s ease-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="surveyCard">
+        <h1>Can I play? 🥺👉👈</h1>
+        <div class="buttons-container">
+            <button id="yesBtn" onclick="acceptProposal()">YES! 🎉</button>
+            <button id="noBtn" onclick="handleNoClick()">No 😞</button>
+        </div>
+    </div>
+
+    <div id="successMessage">
+        YAAAAAY! 🥳<br>
+        <span style="font-size: 2rem; color: #d63384;">thank youu lab u ❤️</span>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        let yesSize = 1.2; 
+        let yesPadding = 15; 
+
+        // Sequence of texts for the NO button
+        const noTexts = [
+            "No 😞",
+            "Plzzz 🥺",
+            "Are u sure? 😢",
+            "Pretty please? 😭",
+            "Plz plz plz! 🥺💔",
+            "I'll marry u if u say no! 💍😭",
+            "STILL NO?! 😱",
+            "JUST CLICK YES! 😡❤️"
+        ];
+
+        function handleNoClick() {
+            noClickCount++;
+
+            // 1. Change text of the NO button
+            const noBtn = document.getElementById("noBtn");
+            if (noClickCount < noTexts.length) {
+                noBtn.innerText = noTexts[noClickCount];
+            } else {
+                noBtn.innerText = noTexts[noTexts.length - 1];
+            }
+
+            // 2. Make YES button bigger
+            yesSize += 0.8;
+            yesPadding += 10;
+
+            const yesBtn = document.getElementById("yesBtn");
+            yesBtn.style.fontSize = yesSize + "rem";
+            yesBtn.style.padding = `${yesPadding}px ${yesPadding * 2}px`;
+
+            // If YES gets too big, cover screen
+            if (yesSize > 8) {
+                yesBtn.style.position = "fixed";
+                yesBtn.style.top = "0";
+                yesBtn.style.left = "0";
+                yesBtn.style.width = "100vw";
+                yesBtn.style.height = "100vh";
+                yesBtn.style.borderRadius = "0";
+                yesBtn.innerText = "CLICK YES! 🎉";
+            }
+        }
+
+        function acceptProposal() {
+            document.getElementById("surveyCard").style.display = "none";
+            document.getElementById("successMessage").style.display = "block";
+        }
+    </script>
+</body>
+</html>
